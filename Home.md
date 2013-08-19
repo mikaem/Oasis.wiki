@@ -12,7 +12,7 @@ initialize(**vars())
 ```
 That is, the initialize hook sends its entire namespace (vars()) to the initialize hook. In the problem file you can now access the entire namespace of the Navier Stokes solver when initializing. 
 
-Consider a Taylor-Green vortex in 2D as a first demo. Here the mesh is $$$\Omega = [-\pi, \pi]x[-\pi, \pi]$$$ periodic in two direction
+Consider a Taylor-Green vortex in 2D as a first demo. Here the mesh is \[\Omega = [-\pi, \pi]x[-\pi, \pi]\] periodic in two direction
 ```python
 initial_fields = dict(
         u0='2./sqrt(3.)*sin(2.*pi/3.)*sin(x[0])*cos(x[1])',
