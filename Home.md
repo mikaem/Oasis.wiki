@@ -23,6 +23,7 @@ V = FunctionSpace(mesh, "CG", velocity_degree)
 Q = FunctionSpace(mesh, "CG", pressure_degree)
 q_ = {"u0": Function(V), "u1":Function(V), "p":Function(Q)}
 ```
+The dictionaries are declared in the solver and accessed through arguments of the `initialize` hook. Any variable that you want to use is simply written out, the rest is soaked up by `**NS_namespace`.
 
 A complete example for a 2D Taylor Green flow is given here: 
 * [[TaylorGreen]]
