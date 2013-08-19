@@ -10,23 +10,6 @@ The solver is written such that the tailored problem file may interact with the 
 ```python
 initialize(**vars())
 ```
-That is, the initialize hook sends its entire namespace (vars()) to the initialize hook. In the problem file you can now access the entire namespace of the Navier Stokes solver when initializing. 
-
-Consider a Taylor-Green vortex in 2D as a first demo. Here the mesh is $\Omega$ = [-\pi, \pi]x[-\pi, \pi] periodic in two direction
-```python
-initial_fields = dict(
-        u0='2./sqrt(3.)*sin(2.*pi/3.)*sin(x[0])*cos(x[1])',
-        u1='2./sqrt(3.)*sin(-2.*pi/3.)*cos(x[0])*sin(x[1])',
-        p='0')
-    
-def initialize(q_, q_1, q_2, VV, sys_comp, **NS_namespace):
-    for ui in sys_comp:
-        vv = project(Expression((initial_fields[ui])), VV[ui])
-        q_[ui].vector()[:] = vv.vector()[:]
-        if not ui == 'p':
-            q_1[ui].vector()[:] = q_[ui].vector()[:]
-            q_2[ui].vector()[:] = q_[ui].vector()[:]
-``` 
-
+That is, the initialize hook sends its entire namespace (vars()) to the initialize hook. In the problem file you can now access the entire namespace of the Navier Stokes solver when initializing. An example for 2D Taylor Green flow is given here: [[TaylorGreen]]
 
  
