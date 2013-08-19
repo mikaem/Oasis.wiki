@@ -6,6 +6,8 @@ The algorithm used is a second order in time fractional step method (incremental
 
 The implementation of Oasis is essentially pythonic. The solver is located in the file `NavierStokes.py`. For this solver to run it needs to import exactly one mesh and one dictionary of parameters `NS_parameters`. The mesh and the dictionary are created in separate modules, or python files. In these modules all problem specific information has to be provided, i.e., boundary and initial conditions plus any other user defined requirements.
 
-The solver is written such that the tailored problem file may interact with the solver through several hooks - or python methods. For example there is one hook used to initialize the solver and one used to set boundary conditions. All possible hooks have a default version in the `NS_default_hooks.py` file.
+The solver is written such that the tailored problem file may interact with the solver through several hooks - or python methods. For example there is one hook used to initialize the solver and one used to set boundary conditions. All possible hooks have a default version in the `NS_default_hooks.py` file. The hook for initialization is implemented in the solver like
+
+
 
  
