@@ -4,9 +4,9 @@ Oasis is an optimized Open Source Navier-Stokes solver written in Python using F
 
 The algorithm used is a second order in time fractional step method (incremental pressure correction). Crank-Nicolson discretization is used in time of the Laplacian and the convected velocity. The convecting velocity is computed with an Adams-Bashforth projection. The fractional step method can be used both non-iteratively or with iterations over the pressure velocity system. The velocity vector is segregated.
 
-The implementation of Oasis is essentially pythonic. The solver is located in the file `NavierStokes.py`. For this solver to run it needs to import exactly one mesh and one dictionary of parameters `NS_parameters`. The mesh and the dictionary are created in separate modules, or python files. In these modules all problem specific information has to be provided, i.e., boundary and initial conditions plus any other user defined requirements.
+The implementation of Oasis is essentially pythonic. The entire solver is located in the file [NavierStokes.py](https://github.com/mikaem/Oasis/blob/master/NavierStokes.py). However, for this solver to run it needs to import exactly one mesh and one dictionary of parameters `NS_parameters`. The mesh and the dictionary are created in separate modules, or python files. In these modules all problem specific information, like boundary and initial conditions, has to be provided.
 
-The solver is written such that the tailored problem file may interact with the solver through several hooks - or python methods. For example there is one hook used to initialize the solver and one used to set boundary conditions. All possible hooks have a default version in the `NS_default_hooks.py` file. The hook for initialization is implemented in the solver like
+The solver is written such that the tailored problem file may interact with the solver through several hooks - or python methods. For example there is one hook used to initialize the solver and one used to set boundary conditions. All possible hooks have a default version in the [NSdefault_hooks.py](https://github.com/mikaem/Oasis/blob/master/NSdefault_hooks.py) file. The hook for initialization is called in the solver like
 ```python
 initialize(**vars())
 ```
@@ -16,6 +16,12 @@ init_fields = {"u0":0, "u1":1, "u2":2, "p":0}
 def initialize(q_, q_1, **NS_namespace):
     for ui in q_.keys():
         q_[ui].vector()[:] = init_fields[ui]
+```
+Note that `q_` and `q_1` are dictionaries that hold the solution at timesteps current and previous, i.e., for 2D problems
+```python
+V = FunctionSpace(mesh, "CG", velocity_degree)
+Q = FunctionSpace(mesh, "CG", pressure_degree)
+q_ = {"u0": Function(V), "u1":Function(V), "p":Function(Q)}
 ```
 
 A complete example for a 2D Taylor Green flow is given here: 
