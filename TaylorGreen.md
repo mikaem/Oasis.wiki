@@ -1,4 +1,4 @@
-Consider a Taylor-Green vortex in 2D as a first demo. Here the mesh is in the domain [-pi, pi] x [-pi, pi] and the solution is periodic in two direction. The initial velocity and pressures are given as
+Consider a Taylor-Green vortex in 2D as a first demo. Here the mesh is in the domain [-pi, pi] x [-pi, pi] and the solution is periodic in two directions. The initial velocity and pressures are given as
 ```python
 initial_fields = dict(
         u0='2./sqrt(3.)*sin(2.*pi/3.)*sin(x[0])*cos(x[1])',
