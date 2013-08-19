@@ -12,7 +12,7 @@ initialize(**vars())
 ```
 That is, the initialize hook sends its entire namespace (vars()) to the initialize hook. In the problem file you can now access the entire namespace of the Navier Stokes solver when initializing. The hook can be used to set the velocity and pressure fields through for example:
 ```python
-init_fields = {´u0´:0, ´u1´:1, ´u2´:2, ´p´:0}
+init_fields = {"u0":0, "u1":1, "u2":2, "p":0}
 def initialize(q_, q_1, **NS_namespace):
     for ui in q_.keys():
         q_[ui].vector()[:] = init_fields[ui]
