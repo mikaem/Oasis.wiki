@@ -2,7 +2,7 @@ Welcome to the Oasis wiki!
 
 Oasis is an optimized Open Source Navier-Stokes solver written in Python using FEniCS. The solver has been tested and scales well up to 256 CPU processor cores. The solver is mainly intended for use with turbulent flows, but laminar flows are fine as well. In addition to solving for the velocity and pressure, the user may also add any number of passive scalars to the flow field.
 
-The algorithm used is a second order in time fractional step method (incremental pressure correction). Crank-Nicolson discretization is used in time of the Laplacian and the convected velocity. The convecting velocity is computed with an Adams-Bashforth projection. The fractional step method can be used both non-iteratively or with iterations over the pressure velocity system. The velocity vector is segregated.
+The algorithm used is a second order in time fractional step method (incremental pressure correction). Crank-Nicolson discretization is used in time for the viscous term (the Laplacian) and the convected velocity. The convecting velocity is computed with an Adams-Bashforth projection. The fractional step method can be used both non-iteratively or with iterations over the pressure velocity system. The velocity vector is segregated.
 
 The implementation of Oasis is essentially pythonic. The entire solver is located in the file [NavierStokes.py](https://github.com/mikaem/Oasis/blob/master/NavierStokes.py). However, for this solver to run it needs to import exactly one mesh and one dictionary of parameters `NS_parameters`. The mesh and the dictionary are created in separate modules, or python files. In these modules all problem specific information, like boundary and initial conditions, has to be provided.
 
