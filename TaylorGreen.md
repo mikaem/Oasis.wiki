@@ -1,4 +1,4 @@
-HTML header: <script type="text/javascript" src="http://cdn.mathjax.org/mathjax/latest/MathJax.js&quot;&gt;
+<script type="text/javascript" src="http://cdn.mathjax.org/mathjax/latest/MathJax.js&quot;&gt;
             MathJax.Hub.Config({
                 config: ["MMLorHTML.js"],
                 extensions: ["tex2jax.js","TeX/AMSmath.js","TeX/AMSsymbols.js"],
