@@ -15,14 +15,14 @@ mesh = RectangleMesh(0, 0, 2, 2, 20, 20)
 
 # Override some problem specific parameters
 NS_parameters.update(dict(
-    nu = 0.01,
-    T = 1,
-    dt = 0.001,
-    folder = "taylorgreen2D_results",
+    nu = 0.01,         # Kinematic viscosity
+    T = 1,             # End time
+    dt = 0.001,        # Timestep
+    folder = "taylorgreen2D_results",  # folder for storing results
     checkpoint = 1000, # Overwrite solution in Checkpoint folder each checkpoint tstep
     save_step = 10,    # Store solution in new folder each save_step tstep
-    max_iter = 3,
-    use_krylov_solvers = False,
+    max_iter = 3,      # Number of velocity/pressure iterations on each timestep
+    use_krylov_solvers = False, 
     velocity_degree = 2,
     pressure_degree = 1,
   )
@@ -31,7 +31,7 @@ NS_parameters.update(dict(
 class PeriodicDomain(SubDomain):
     
     def inside(self, x, on_boundary):
-        # return True if on left or bottom boundary AND NOT on one of the two corners (0, 1) and (1, 0)
+        # True if on left or bottom boundary AND NOT on one of the two corners (0, 1) and (1, 0)
         return bool((near(x[0], 0) or near(x[1], 0)) and 
               (not ((near(x[0], 0) and near(x[1], 2)) or 
                     (near(x[0], 2) and near(x[1], 0)))) and on_boundary)
