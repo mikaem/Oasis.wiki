@@ -1,4 +1,4 @@
-The Navier Stokes solver calls a number of user defined hooks at certain locations. All hooks used by the solver have a default version in [NSdefault_hooks.py](https://github.com/mikaem/Oasis/blob/master/NSdefault_hooks.py). The defaul hooks with a description of where they are called are basically:
+The Navier Stokes solver imports a mesh, some parameters and a number of user defined hooks from a problem module. The hook functions are called at certain strategic locations in the solver. All hooks have a default version in [NSdefault_hooks.py](https://github.com/mikaem/Oasis/blob/master/NSdefault_hooks.py). The default hooks with a brief description of where they are called are basically:
 
 ```python
 def body_force(mesh, **NS_namespace):
@@ -79,3 +79,29 @@ def theend(**NS_namespace):
     pass
 
 ```
+All hooks may be overloaded in the problem module because the problem imports from NSdefault_hooks and the solver imports from the problem.
+
+Note the special keyword argument **NS_namespace. This is actually the entire namespace of the solver. The hooks are called using the following notation:
+```python
+initialize(**vars())
+
+temporal_hook(**vars())
+
+```
+That is, the solver sends its entire namespace, vars(), to the problem as keyword arguments. In the problem module you may now access anything from the Navier Stokes solver when initializing. The hook can be used to set the velocity and pressure fields through for example the following code in the problem module:
+```python
+init_fields = {"u0": 0, "u1": 1, "u2": 2, "p": 0}
+def initialize(q_, q_1, q_2, **NS_namespace):
+    for ui in q_:
+        q_ [ui].vector()[:] = init_fields[ui]
+    for ui in q_1:
+        q_1[ui].vector()[:] = init_fields[ui]
+        q_2[ui].vector()[:] = init_fields[ui]
+```
+Note that `q_` and `q_1` are dictionaries declared in the solver that hold the solution at current and previous timesteps. For example, for 2D problems `q_` is declared as
+```python
+V = FunctionSpace(mesh, "CG", velocity_degree)
+Q = FunctionSpace(mesh, "CG", pressure_degree)
+q_ = {"u0": Function(V), "u1": Function(V), "p": Function(Q)}
+```
+and similarily for `q_1` and `q_2`, only that these do not contain any pressures, since the pressure is only stored for one timestep. The dictionaries are accessed through arguments of the `initialize` hook. Any variable that you want to use is simply written out, the rest is soaked up by `**NS_namespace`.
