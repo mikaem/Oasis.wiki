@@ -56,6 +56,7 @@ initial_fields = dict(
     
 def initialize(q_, q_1, q_2, VV, t, nu, dt, **NS_namespace):
     """Initialize solution. 
+
     Use t=dt/2 for pressure since pressure is computed in between timesteps
     """
     for ui in q_.keys():
@@ -67,12 +68,15 @@ def initialize(q_, q_1, q_2, VV, t, nu, dt, **NS_namespace):
             q_2[ui].vector()[:] = q_[ui].vector()[:]
 
 def temporal_hook(q_, t, nu, VV, dt, plot_interval, tstep, **NS_namespace):
+    """Function called at end of timestep    
+
+    Plot solution and compute error by comparing to analytical solution.
+    Remember pressure is computed in between timesteps.
+    """
     if tstep % plot_interval == 0:
         plot(q_['u0'], title='u')
         plot(q_['u1'], title='v')
         plot(q_['p'], title='p')
-    # Compute error by comparing to analytical solution.
-    # Remember pressure is computed in between timesteps.
     err = {}
     for ui in q_.keys():
         deltat = dt/2. if ui is 'p' else 0.
