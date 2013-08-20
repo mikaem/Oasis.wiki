@@ -73,3 +73,5 @@ def temporal_hook(q_, t, nu, VV, dt, **NS_namespace):
         err[ui] = norm(vv.vector())
     print "Error at time = ", t, " is ", err
 ```
+Note that this module contains one mesh and one dictionary called NS_parameters. These are required by the Navier Stokes solver. Furthermore, the module contains the `SubDomain` named `constrained_domain` that sets up the two periodic directions. The remaining code is initialization and a hook called `temporal_hook` that is called at the end of each timestep. Here we plot the solution and print out the error by comparing to the analytical solution.
+
