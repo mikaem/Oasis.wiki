@@ -24,7 +24,7 @@ Taylor flow is a two-dimensional analytical solution to the Navier-Stokes equati
   <img src="https://raw.github.com/mikaem/Oasis/master/figs/taylorsolution.png" alt="Taylor-Green solution"/>
 </p>
 
-where $$\nu$$
+where '$\nu$'
 
 ```python
 initial_fields = dict(
