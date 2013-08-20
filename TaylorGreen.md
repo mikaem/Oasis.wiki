@@ -55,7 +55,8 @@ initial_fields = dict(
     p='-(cos(2*pi*x[0])+cos(2*pi*x[1]))*exp(-4.*pi*pi*nu*t)/4.')
     
 def initialize(q_, q_1, q_2, VV, t, nu, dt, **NS_namespace):
-    """Initialize solution. Use t=dt/2 for pressure since pressure is computed in between timesteps
+    """Initialize solution. 
+    Use t=dt/2 for pressure since pressure is computed in between timesteps
     """
     for ui in q_.keys():
         deltat = dt/2. if ui is 'p' else 0.
