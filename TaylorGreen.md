@@ -1,18 +1,18 @@
-Consider a Taylor-Green vortex in 2D as a first demo. Here the mesh is in the domain [-pi, pi] x [-pi, pi] and the solution is periodic in two directions. The initial velocity and pressures are given as
+Taylor flow is a two-dimensional analytical solution to the Navier-Stokes equations. The domain is [0, 2] x [0, 2] and the solution is periodic in both x- and y-directions. An interesting feature of the Taylor Green solution is that the pressure and convective terms exactly balance leaving a viscous decay of the initial condition. The velocities and pressure are given at all times as
 ```python
 initial_fields = dict(
-        u0='2./sqrt(3.)*sin(2.*pi/3.)*sin(x[0])*cos(x[1])',
-        u1='2./sqrt(3.)*sin(-2.*pi/3.)*cos(x[0])*sin(x[1])',
-        p='0')
+        u0='-sin(pi*x[1])*cos(pi*x[0])*exp(-2.*pi**2*nu*t)',
+        u1='sin(pi*x[0])*cos(pi*x[1])*exp(-2.*pi**2*t)',
+        p='-(cos(2*pi*x[0])+cos(2*pi*x[1]))*exp(-4.*pi**2*t)/4.')
     
-def initialize(q_, q_1, q_2, VV, sys_comp, **NS_namespace):
-    for ui in sys_comp:
+def initialize(q_, q_1, q_2, VV, t, **NS_namespace):
+    for ui in q_.keys():
         vv = project(Expression((initial_fields[ui])), VV[ui])
         q_[ui].vector()[:] = vv.vector()[:]
         if not ui == 'p':
             q_1[ui].vector()[:] = q_[ui].vector()[:]
             q_2[ui].vector()[:] = q_[ui].vector()[:]
-``` 
+```
 
 ```python
 from Oasis import *
