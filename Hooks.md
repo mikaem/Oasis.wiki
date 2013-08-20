@@ -1,4 +1,4 @@
-The Navier Stokes solver imports a mesh, some parameters and a number of user defined hooks from a problem module. The hook functions are called at certain strategic locations in the solver. All hooks have a default version in [NSdefault_hooks.py](https://github.com/mikaem/Oasis/blob/master/NSdefault_hooks.py). The default hooks with a brief description of where they are called are basically:
+The Navier Stokes solver imports a mesh, some parameters and a number of user defined hooks from a problem module. The hook functions are called at certain strategic locations in the solver. All hooks have a default version in [NSdefault_hooks.py](https://github.com/mikaem/Oasis/blob/master/NSdefault_hooks.py). The default hooks with brief descriptions are basically:
 
 ```python
 def body_force(mesh, **NS_namespace):
