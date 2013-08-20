@@ -121,4 +121,5 @@ The pressure solution plotted in ParaView should look something like:
   <img src="https://raw.github.com/mikaem/Oasis/master/figs/taylorimage.png" alt="Taylor-Green pressure"/>
 </p>
 
+You may now experiment with higher order elements, shorter timesteps or more velocity/pressure iterations on each timestep.
 
