@@ -84,7 +84,7 @@ def temporal_hook(q_, t, nu, VV, dt, plot_interval, tstep, **NS_namespace):
         deltat = dt/2. if ui is 'p' else 0.
         vv = project(Expression((initial_fields[ui]), t=t-deltat, nu=nu), VV[ui])
         vv.vector().axpy(-1., q_[ui].vector())
-        err[ui] = norm(vv.vector())
+        err[ui] = "{0:2.6f}".format(norm(vv.vector()))
     print "Error at time = ", t, " is ", err
 ```
 Note that this module contains one mesh and one dictionary called NS_parameters. These are required by the Navier Stokes solver. There are more default parameters found in the [NSdefault_hooks.py](https://github.com/mikaem/Oasis/blob/master/NSdefault_hooks.py) file. The solution is saved in the dolfin format `xml.gz` every 10'th timestep (the `save_step` parameter) in a folder called ´taylorgreen2D_results´. There is also the possibility to store the solution in a `Checkpoint` folder. Here we store two previous timesteps and as such the solution can be used to obtain a clean restart (since two previous timesteps are required for the convection term). The solution in the Checkpoint folder is owerwritten continuously, so the `save_solution` option should be used to create animations etc. The solution is always stored together with the NS_parameters dictionary to allow for clean restarts and to remember solution parameters, like timestep, viscosity etc.
