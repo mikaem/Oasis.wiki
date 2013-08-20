@@ -10,7 +10,7 @@ The solver is written such that the tailored problem file may interact with the 
 ```python
 initialize(**vars())
 ```
-That is, the initialize hook sends its entire namespace (vars()) to the initialize hook. In the problem file you can now access the entire namespace of the Navier Stokes solver when initializing. The hook can be used to set the velocity and pressure fields through for example:
+That is, the initialize hook sends the entire solver namespace (**vars()) to the problem. In the problem file you may now access anythong from the Navier Stokes solver when initializing. The hook can be used to set the velocity and pressure fields through for example:
 ```python
 init_fields = {"u0": 0, "u1": 1, "u2": 2, "p": 0}
 def initialize(q_, q_1, q_2, **NS_namespace):
