@@ -19,14 +19,9 @@ NS_parameters.update(dict(
     dt = 0.001,
     folder = "taylorgreen2D_results",
     max_iter = 3,
-    iters_on_first_timestep = 2,
-    convection = "Standard",
     use_krylov_solvers = False,
-    use_lumping_of_mass_matrix = True,
     velocity_degree = 2,
     pressure_degree = 1,
-    monitor_convergence = False,
-    krylov_report = False    
   )
 )
 
@@ -76,5 +71,4 @@ def temporal_hook(q_, t, nu, VV, dt, **NS_namespace):
         vv.vector().axpy(-1., q_[ui].vector())
         err[ui] = norm(vv.vector())
     print "Error at time = ", t, " is ", err
-
 ```
