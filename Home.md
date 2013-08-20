@@ -12,18 +12,19 @@ initialize(**vars())
 ```
 That is, the initialize hook sends its entire namespace (vars()) to the initialize hook. In the problem file you can now access the entire namespace of the Navier Stokes solver when initializing. The hook can be used to set the velocity and pressure fields through for example:
 ```python
-init_fields = {"u0":0, "u1":1, "u2":2, "p":0}
-def initialize(q_, q_1, **NS_namespace):
-    for ui in q_.keys():
+init_fields = {"u0": 0, "u1": 1, "u2": 2, "p": 0}
+def initialize(q_, q_1, q_2, **NS_namespace):
+    for ui in q_:
         q_ [ui].vector()[:] = init_fields[ui]
-    for ui in q_1.keys():
+    for ui in q_1:
         q_1[ui].vector()[:] = init_fields[ui]
+        q_2[ui].vector()[:] = init_fields[ui]
 ```
 Note that `q_` and `q_1` are dictionaries that hold the solution at timesteps current and previous, i.e., for 2D problems
 ```python
 V = FunctionSpace(mesh, "CG", velocity_degree)
 Q = FunctionSpace(mesh, "CG", pressure_degree)
-q_ = {"u0": Function(V), "u1":Function(V), "p":Function(Q)}
+q_ = {"u0": Function(V), "u1": Function(V), "p": Function(Q)}
 ```
 and similarily for `q_1` and `q_2`, only that these do not contain any pressures, since the pressure is only stored for one timestep. The dictionaries are declared in the solver and accessed through arguments of the `initialize` hook. Any variable that you want to use is simply written out, the rest is soaked up by `**NS_namespace`.
 
