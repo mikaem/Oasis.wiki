@@ -55,6 +55,8 @@ initial_fields = dict(
     p='-(cos(2*pi*x[0])+cos(2*pi*x[1]))*exp(-4.*pi*pi*nu*t)/4.')
     
 def initialize(q_, q_1, q_2, VV, t, nu, dt, **NS_namespace):
+    """Initialize solution. Use t=dt/2 for pressure since pressure is computed in between timesteps
+    """
     for ui in q_.keys():
         deltat = dt/2. if ui is 'p' else 0.
         vv = project(Expression((initial_fields[ui]), t=t+deltat, nu=nu), VV[ui])
@@ -68,6 +70,8 @@ def temporal_hook(q_, t, nu, VV, dt, plot_interval, tstep, **NS_namespace):
         plot(q_['u0'], title='u')
         plot(q_['u1'], title='v')
         plot(q_['p'], title='p')
+    # Compute error by comparing to analytical solution.
+    # Remember pressure is computed in between timesteps.
     err = {}
     for ui in q_.keys():
         deltat = dt/2. if ui is 'p' else 0.
