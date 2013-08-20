@@ -89,7 +89,32 @@ def temporal_hook(q_, t, nu, VV, dt, plot_interval, tstep, **NS_namespace):
 ```
 Note that this module contains one mesh and one dictionary called NS_parameters. These are required by the Navier Stokes solver. There are more default parameters found in the [NSdefault_hooks.py](https://github.com/mikaem/Oasis/blob/master/NSdefault_hooks.py) file. The solution is saved in the dolfin format `xml.gz` every 10'th timestep (the `save_step` parameter) in a folder called ´taylorgreen2D_results´. There is also the possibility to store the solution in a `Checkpoint` folder. Here we store two previous timesteps and as such the solution can be used to obtain a clean restart (since two previous timesteps are required for the convection term). The solution in the Checkpoint folder is owerwritten continuously, so the `save_solution` option should be used to create animations etc. The solution is always stored together with the NS_parameters dictionary to allow for clean restarts and to remember solution parameters, like timestep, viscosity etc.
 
-The module also contains a `SubDomain` named `constrained_domain` that sets up the two periodic directions. The remaining code is initialization and a function called `temporal_hook` that is called at the end of each timestep. Here we choose to plot the solution and print out the error by comparing to the analytical solution. The pressure solution plotted in ParaView should look something like:
+The module also contains a `SubDomain` named `constrained_domain` that sets up the two periodic directions. The remaining code is initialization and a function called `temporal_hook` that is called at the end of each timestep. Here we choose to plot the solution and print out the error by comparing to the analytical solution. 
+
+The top of the file [NavierStokes.py](https://github.com/mikaem/Oasis/blob/master/NavierStokes.py) must be modified to load the correct problem, here by entering the text:
+```python
+from TaylorGreen2D import *
+```
+Running the code in IPython leads to:
+```python
+In [1]: run NavierStokes
+Memory use plain dolfin = 79040
+  Inner iterations velocity pressure:
+                 error u  error p
+    Iter =    1, 1.28e-02 5.56e-02
+    Iter =    2, 2.43e-03 1.63e-03
+Error at time =  0.001  is  {'p': '0.149662', 'u1': '0.004524', 'u0': '0.004524'}
+Error at time =  0.002  is  {'p': '0.150265', 'u1': '0.008806', 'u0': '0.008806'}
+Error at time =  0.003  is  {'p': '0.150870', 'u1': '0.012861', 'u0': '0.012861'}
+Error at time =  0.004  is  {'p': '0.151598', 'u1': '0.016700', 'u0': '0.016700'}
+Error at time =  0.005  is  {'p': '0.152295', 'u1': '0.020335', 'u0': '0.020335'}
+Error at time =  0.006  is  {'p': '0.152951', 'u1': '0.023776', 'u0': '0.023776'}
+Error at time =  0.007  is  {'p': '0.153571', 'u1': '0.027034', 'u0': '0.027034'}
+Error at time =  0.008  is  {'p': '0.154156', 'u1': '0.030119', 'u0': '0.030119'}
+Error at time =  0.009  is  {'p': '0.154709', 'u1': '0.033039', 'u0': '0.033039'}
+```
+
+The pressure solution plotted in ParaView should look something like:
 
 <p align="center">
   <img src="https://raw.github.com/mikaem/Oasis/master/figs/taylorimage.png" alt="Taylor-Green pressure"/>
