@@ -112,6 +112,7 @@ Error at time =  0.006  is  {'p': '0.152951', 'u1': '0.023776', 'u0': '0.023776'
 Error at time =  0.007  is  {'p': '0.153571', 'u1': '0.027034', 'u0': '0.027034'}
 Error at time =  0.008  is  {'p': '0.154156', 'u1': '0.030119', 'u0': '0.030119'}
 Error at time =  0.009  is  {'p': '0.154709', 'u1': '0.033039', 'u0': '0.033039'}
+...
 ```
 
 The pressure solution plotted in ParaView should look something like:
