@@ -1,4 +1,9 @@
 Taylor flow is a two-dimensional analytical solution to the Navier-Stokes equations. The domain is [0, 2] x [0, 2] and the solution is periodic in both x- and y-directions. An interesting feature of the Taylor Green solution is that the pressure and convective terms exactly balance leaving a viscous decay of the initial condition. The velocities and pressure are given at all times as
+
+<p align="center">
+  <img src="https://raw.github.com/mikaem/Oasis/master/figs/taylorsolution.png" alt="Taylor-Green solution"/>
+</p>
+
 ```python
 initial_fields = dict(
         u0='-sin(pi*x[1])*cos(pi*x[0])*exp(-2.*pi**2*nu*t)',
