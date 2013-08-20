@@ -19,6 +19,8 @@ NS_parameters.update(dict(
     T = 1,
     dt = 0.001,
     folder = "taylorgreen2D_results",
+    checkpoint = 1000, # Overwrite solution in Checkpoint folder each checkpoint tstep
+    save_step = 10,    # Store solution in new folder each save_step tstep
     max_iter = 3,
     use_krylov_solvers = False,
     velocity_degree = 2,
@@ -61,10 +63,11 @@ def initialize(q_, q_1, q_2, VV, t, nu, dt, **NS_namespace):
             q_1[ui].vector()[:] = q_[ui].vector()[:]
             q_2[ui].vector()[:] = q_[ui].vector()[:]
 
-def temporal_hook(q_, t, nu, VV, dt, **NS_namespace):
-    plot(q_['u0'], title='u')
-    plot(q_['u1'], title='v')
-    plot(q_['p'], title='p')
+def temporal_hook(q_, t, nu, VV, dt, plot_interval, tstep, **NS_namespace):
+    if tstep % plot_interval == 0:
+        plot(q_['u0'], title='u')
+        plot(q_['u1'], title='v')
+        plot(q_['p'], title='p')
     err = {}
     for ui in q_.keys():
         deltat = dt/2. if ui is 'p' else 0.
@@ -73,7 +76,9 @@ def temporal_hook(q_, t, nu, VV, dt, **NS_namespace):
         err[ui] = norm(vv.vector())
     print "Error at time = ", t, " is ", err
 ```
-Note that this module contains one mesh and one dictionary called NS_parameters. These are required by the Navier Stokes solver. Furthermore, the module contains the `SubDomain` named `constrained_domain` that sets up the two periodic directions. The remaining code is initialization and a hook called `temporal_hook` that is called at the end of each timestep. Here we plot the solution and print out the error by comparing to the analytical solution. The pressure solution plotted in ParaView should look something like:
+Note that this module contains one mesh and one dictionary called NS_parameters. These are required by the Navier Stokes solver. There are more default parameters found in the [NSdefault_hooks.py](https://github.com/mikaem/Oasis/blob/master/NSdefault_hooks.py) file. The solution is saved in the dolfin format `xml.gz` every 10'th timestep (the `save_solution` parameter) in a folder called ´taylorgreen2D_results´. There is also the possibility to store the solution in a `Checkpoint` folder. Here we store two previous timesteps and as such the solution can be used to obtain a clean restart (since two previous timesteps are required for the convection term). The solution in the Checkpoint folder is owerwritten continuously, so the `save_solution` option should be used to create animations etc. The solution is always stored together with the NS_parameters dictionary to allow for clean restarts and to remember solution parameters, like timestep, viscosity etc.
+
+The module also contains a `SubDomain` named `constrained_domain` that sets up the two periodic directions. The remaining code is initialization and a function called `temporal_hook` that is called at the end of each timestep. Here we choose to plot the solution and print out the error by comparing to the analytical solution. The pressure solution plotted in ParaView should look something like:
 
 <p align="center">
   <img src="https://raw.github.com/mikaem/Oasis/master/figs/taylorimage.png" alt="Taylor-Green pressure"/>
