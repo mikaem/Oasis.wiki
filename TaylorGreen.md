@@ -21,7 +21,7 @@ NS_parameters.update(dict(
     folder = "taylorgreen2D_results",  # folder for storing results
     checkpoint = 1000, # Overwrite solution in Checkpoint folder each checkpoint tstep
     save_step = 10,    # Store solution in new folder each save_step tstep
-    max_iter = 3,      # Number of velocity/pressure iterations on each timestep
+    max_iter = 1,      # Number of velocity/pressure iterations on each timestep
     use_krylov_solvers = False, 
     velocity_degree = 2,
     pressure_degree = 1,
