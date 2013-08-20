@@ -4,6 +4,7 @@ Taylor flow is a two-dimensional analytical solution to the Navier-Stokes equati
   <img src="https://raw.github.com/mikaem/Oasis/master/figs/taylorsolution.png" alt="Taylor-Green solution"/>
 </p>
 
+where ![nu](<img src="http://www.sciweavers.org/tex2img.php?eq=%5Cnu&bc=White&fc=Black&im=jpg&fs=12&ff=modern&edit=0" align="center" border="0" alt="\nu" width="13" height="10" />)
 ```python
 initial_fields = dict(
         u0='-sin(pi*x[1])*cos(pi*x[0])*exp(-2.*pi**2*nu*t)',
