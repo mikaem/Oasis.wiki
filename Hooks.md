@@ -16,22 +16,26 @@ def create_bcs(sys_comp, **NS_namespace):
 def get_solvers(use_krylov_solvers, use_lumping_of_mass_matrix,
                 krylov_solvers, sys_comp, bcs, x_, Q,
                 scalar_components, **NS_namespace):
-    """Return linear solvers 
+    """Return linear solvers.
     
-    We are solving for
+    We are solving linear systems for
        - tentative velocity
        - pressure correction
-       - velocity update (unless lumping is switched on)
+       - velocity update  (None if lumping is switched on)
        
-       and possibly:       
-       - scalars
+       and possibly:
+       - scalars  (None if no scalars are defined)
             
-    In case of lumping return None for velocity update.
-    
     """
+    if use_krylov_solvers and use_lumping_of_mass_matrix:
+        u_sol = KrylovSolver('bicgstab', 'jacobi')
+        p_sol = KrylovSolver('gmres', 'hypre_amg')
+        du_sol = None
+    if not scalar_components:
+        c_sol = None
     ...
 
-    return sols
+    return [u_sol, p_sol, du_sol, c_sol]
 
 def velocity_tentative_hook(ui, use_krylov_solvers, u_sol, **NS_namespace):
     """Called just prior to solving tentative velocity."""
