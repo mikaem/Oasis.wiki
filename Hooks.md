@@ -1,4 +1,4 @@
-All hooks used by the solver have a default version in [NSdefault_hooks.py](https://github.com/mikaem/Oasis/blob/master/NSdefault_hooks.py). The defaul hooks with a description of where they are called are basically:
+The Navier Stokes solver calls a number of user defined hooks at certain locations. All hooks used by the solver have a default version in [NSdefault_hooks.py](https://github.com/mikaem/Oasis/blob/master/NSdefault_hooks.py). The defaul hooks with a description of where they are called are basically:
 
 ```python
 def body_force(mesh, **NS_namespace):
