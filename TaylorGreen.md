@@ -60,7 +60,7 @@ def initialize(q_, q_1, q_2, VV, t, nu, dt, **NS_namespace):
     Use t=dt/2 for pressure since pressure is computed in between timesteps.
 
     """
-    for ui in q_.keys():
+    for ui in q_:
         deltat = dt/2. if ui is 'p' else 0.
         vv = project(Expression((initial_fields[ui]), t=t+deltat, nu=nu), VV[ui])
         q_[ui].vector()[:] = vv.vector()[:]
@@ -80,7 +80,7 @@ def temporal_hook(q_, t, nu, VV, dt, plot_interval, tstep, **NS_namespace):
         plot(q_['u1'], title='v')
         plot(q_['p'], title='p')
     err = {}
-    for ui in q_.keys():
+    for ui in q_:
         deltat = dt/2. if ui is 'p' else 0.
         vv = project(Expression((initial_fields[ui]), t=t-deltat, nu=nu), VV[ui])
         vv.vector().axpy(-1., q_[ui].vector())
