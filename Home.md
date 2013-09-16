@@ -1,6 +1,6 @@
 Welcome to the Oasis wiki!
 
-Oasis is an Open Source high-level/high-performance Navier-Stokes solver written the Python interface to [FEniCS](http://fenicsproject.org), which is a collection of free software with an extensive list of features for automated, efficient solution of differential equations by the finite element method.
+Oasis is an Open Source high-level/high-performance Navier-Stokes solver written in the Python interface to [FEniCS](http://fenicsproject.org), which is a collection of free software with an extensive list of features for automated, efficient solution of differential equations by the finite element method.
 
 Oasis runs in parallel with MPI and has been tested to scale well up to 256 CPU cores. The solver is mainly intended for use with turbulent flows. In addition to solving for the velocity and pressure, the user may also add any number of passive scalars to the flow field.
 
