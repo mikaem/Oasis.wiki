@@ -13,37 +13,15 @@ def create_bcs(sys_comp, **NS_namespace):
     """Return dictionary of Dirichlet boundary conditions."""
     return dict((ui, []) for ui in sys_comp)
 
-def get_solvers(use_krylov_solvers, use_lumping_of_mass_matrix,
-                krylov_solvers, sys_comp, bcs, x_, Q,
-                scalar_components, **NS_namespace):
-    """Return linear solvers.
-    
-    We are solving linear systems for
-       - tentative velocity
-       - pressure correction
-       - velocity update  (None if lumping is switched on)
-       
-       and possibly:
-       - scalars  (None if no scalars are defined)
-            
-    """
-    if use_krylov_solvers and use_lumping_of_mass_matrix:
-        u_sol = KrylovSolver('bicgstab', 'jacobi')
-        p_sol = KrylovSolver('gmres', 'hypre_amg')
-        du_sol = None
-    if not scalar_components:
-        c_sol = None
-    ...
-
-    return [u_sol, p_sol, du_sol, c_sol]
-
-def velocity_tentative_hook(ui, use_krylov_solvers, u_sol, **NS_namespace):
+def tentative_velocity_hook(ui, use_krylov_solvers, u_sol, **NS_namespace):
     """Called just prior to solving tentative velocity."""
     if use_krylov_solvers:
         if ui == "u0":
-            u_sol.parameters['preconditioner']['reuse'] = False
-        else: # Use the same preconditioner for u1 and u2
-            u_sol.parameters['preconditioner']['reuse'] = True
+            u_sol.parameters['relative_tolerance'] = 1e-9
+            u_sol.parameters['absolute_tolerance'] = 1e-9
+        else:
+            u_sol.parameters['relative_tolerance'] = 1e-8
+            u_sol.parameters['absolute_tolerance'] = 1e-8
 
 def pressure_hook(**NS_namespace):
     """Called prior to pressure solve."""
@@ -51,10 +29,6 @@ def pressure_hook(**NS_namespace):
 
 def start_timestep_hook(**NS_parameters):
     """Called at start of new timestep"""
-    pass
-
-def velocity_update_hook(**NS_namespace):
-    """Called prior to velocity update solve."""
     pass
 
 def scalar_hook(**NS_namespace):
@@ -79,9 +53,9 @@ def theend(**NS_namespace):
     pass
 
 ```
-All hooks may be overloaded in the problem module because the problem imports from NSdefault_hooks and the solver imports from the problem.
+All hooks may be overloaded in the problem module because the problem imports from `common/default_hooks.py` and the solver imports from the problem.
 
-Note the special keyword argument **NS_namespace. This is actually the entire namespace of the solver. The hooks are called using the following notation:
+Note the special keyword argument `**NS_namespace`. This is actually the entire namespace of the solver. The hooks are called using the following notation:
 ```python
 initialize(**vars())
 
