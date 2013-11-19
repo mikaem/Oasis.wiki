@@ -4,12 +4,11 @@ Oasis contains Open Source high-level/high-performance Navier-Stokes solvers wri
 
 Oasis runs in parallel with MPI and has been tested to scale weakly up to 256 CPU cores. The solver is mainly intended for use with turbulent flows. In addition to solving for the velocity and pressure, the user may also add any number of passive or reactive scalars to the flow field.
 
-The algorithm used is a second order in time fractional step method (incremental pressure correction). Crank-Nicolson discretization is used in time for the viscous term (the Laplacian). There are two main solver, one with implicit treatment of convection and the second explicit:
+The algorithm used is a second order in time fractional step method (incremental pressure correction). Crank-Nicolson discretization is used in time for the viscous term (the Laplacian). There are two main approaches for convection, one implicit and one explicit. The user chooses which one to use with a parameter ´convection´, that can be set from the command-line. The solver is located in root file
 
-* NavierStokes
-* IPCS_AB
+* IPCS
 
-In the first the convected velocity is discretized with Crank-Nicolson, whereas the convecting velocity is computed with an Adams-Bashforth projection. The second solver uses a fully explicit Adams-Bashforth convection.
+If ´convection´="ABCN", then the convected velocity is discretized with Crank-Nicolson, whereas the convecting velocity is computed with an Adams-Bashforth projection. If ´convection´="ABE", a fully explicit Adams-Bashforth discretization is used instead.
 
 The fractional step method can be used both non-iteratively or with iterations over the pressure velocity system. The implementation of Oasis is pythonic in nature. The two solvers are located in files [NavierStokes.py](https://github.com/mikaem/Oasis/blob/master/NavierStokes.py) and [IPCS_AB.py](https://github.com/mikaem/Oasis/blob/master/IPCS_AB.py). For the solvers to run they need to import exactly one mesh and one dictionary of parameters `NS_parameters`. The mesh and the dictionary are created in separate modules, or python files. In these modules all problem specific information, like boundary and initial conditions, has to be provided.
 
