@@ -10,7 +10,7 @@ The algorithm used is a fractional step method. The fractional step solver is lo
 
 The algorithm is basically
 
-`while not finished: \
+`while not finished: \\
     t += dt
     nup = 0
     for i in range(max_inner_iters):
