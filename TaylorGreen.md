@@ -70,24 +70,30 @@ def initialize(q_, q_1, q_2, VV, t, nu, dt, **NS_namespace):
             q_1[ui].vector()[:] = q_[ui].vector()[:]
             q_2[ui].vector()[:] = q_[ui].vector()[:]
 
-def temporal_hook(q_, t, nu, VV, dt, plot_interval, tstep, **NS_namespace):
+def temporal_hook(q_, t, nu, VV, dt, plot_interval, initial_fields, tstep, sys_comp, 
+                  compute_error, **NS_namespace):
     """Function called at end of timestep.    
 
     Plot solution and compute error by comparing to analytical solution.
     Remember pressure is computed in between timesteps.
-
+    
     """
     if tstep % plot_interval == 0:
         plot(q_['u0'], title='u')
         plot(q_['u1'], title='v')
         plot(q_['p'], title='p')
-    err = {}
-    for ui in q_:
-        deltat = dt/2. if ui is 'p' else 0.
-        vv = project(Expression((initial_fields[ui]), t=t-deltat, nu=nu), VV[ui])
-        vv.vector().axpy(-1., q_[ui].vector())
-        err[ui] = "{0:2.6f}".format(norm(vv.vector()))
-    print "Error at time = ", t, " is ", err
+    if tstep % compute_error == 0:
+        err = {}
+        for i, ui in enumerate(sys_comp):
+            deltat_ = dt/2. if ui is 'p' else 0.
+            ue = Expression((initial_fields[ui]), t=t-deltat_, nu=nu)
+            ue = interpolate(ue, VV[ui])
+            uen = norm(ue.vector())
+            ue.vector().axpy(-1, q_[ui].vector())
+            error = norm(ue.vector())/uen
+            err[ui] = "{0:2.6e}".format(norm(ue.vector()))
+            total_error[i] += error*dt     
+        print "Error is ", err, " at time = ", t
 ```
 Note that this module contains one mesh and one dictionary called `NS_parameters`. These are required by the Navier Stokes solver. There are more default parameters found in the [problems/\_\_init\_\_.py](https://github.com/mikaem/Oasis/blob/master/problems/__init__.py) file. A solution that can be used for visualization will be saved every 10'th timestep (the `save_step` parameter) to a folder called `taylorgreen2D_results/Timeseries`. There is also the possibility to store intermediate solutions to a `Checkpoint` folder. Here we store two previous timesteps of the solution vector and as such the solution can be used to obtain a clean restart (since two previous timesteps are required for the convection term). The solution in the Checkpoint folder is owerwritten continuously, so only the `save_step` option should be used to create animations etc. The solution is always stored together with the `NS_parameters` dictionary to allow for clean restarts and to remember solution parameters, like timestep, viscosity etc.
 
@@ -95,23 +101,18 @@ The module also contains a `SubDomain` named `constrained_domain` that sets up t
 
 Running the solver in IPython is accomplished as:
 ```python
-In [1]: run NSfracStep problem=TaylorGreen2D
-Memory use plain dolfin = 75544
-Start simulation
-  Inner iterations velocity pressure:
-                 error u  error p
-    Iter =    1, 4.05e-03 3.03e-03
-    Iter =    2, 2.69e-05 1.09e-04
-Error is  {'p': '0.000334', 'u1': '0.000005', 'u0': '0.000005'}  at time =  0.001
-Error is  {'p': '0.000331', 'u1': '0.000010', 'u0': '0.000010'}  at time =  0.002
-Error is  {'p': '0.000307', 'u1': '0.000015', 'u0': '0.000015'}  at time =  0.003
-Error is  {'p': '0.000300', 'u1': '0.000020', 'u0': '0.000020'}  at time =  0.004
-Error is  {'p': '0.000294', 'u1': '0.000025', 'u0': '0.000025'}  at time =  0.005
-Error is  {'p': '0.000291', 'u1': '0.000030', 'u0': '0.000030'}  at time =  0.006
-Error is  {'p': '0.000286', 'u1': '0.000035', 'u0': '0.000035'}  at time =  0.007
-Error is  {'p': '0.000281', 'u1': '0.000040', 'u0': '0.000040'}  at time =  0.008
-Error is  {'p': '0.000275', 'u1': '0.000045', 'u0': '0.000045'}  at time =  0.009
-Error is  {'p': '0.000270', 'u1': '0.000050', 'u0': '0.000050'}  at time =  0.01
+In [1]: run NSfracStep problem=TaylorGreen2D Nx=100 Ny=100
+Start simulations
+Error is  {'p': '2.166208e-05', 'u1': '1.171423e-05', 'u0': '1.171428e-05'}  at time =  0.001
+Error is  {'p': '2.531041e-05', 'u1': '2.338338e-05', 'u0': '2.338343e-05'}  at time =  0.002
+Error is  {'p': '6.800848e-06', 'u1': '3.504765e-05', 'u0': '3.504770e-05'}  at time =  0.003
+Error is  {'p': '1.026432e-05', 'u1': '4.670735e-05', 'u0': '4.670741e-05'}  at time =  0.004
+Error is  {'p': '1.875406e-05', 'u1': '5.836243e-05', 'u0': '5.836248e-05'}  at time =  0.005
+Error is  {'p': '2.801971e-05', 'u1': '7.001287e-05', 'u0': '7.001292e-05'}  at time =  0.006
+Error is  {'p': '3.748083e-05', 'u1': '8.165867e-05', 'u0': '8.165873e-05'}  at time =  0.007
+Error is  {'p': '4.701482e-05', 'u1': '9.329985e-05', 'u0': '9.329990e-05'}  at time =  0.008
+Error is  {'p': '5.658099e-05', 'u1': '1.049364e-04', 'u0': '1.049364e-04'}  at time =  0.009
+Error is  {'p': '6.616207e-05', 'u1': '1.165683e-04', 'u0': '1.165684e-04'}  at time =  0.01
 ...
 ```
 The pressure solution plotted in ParaView should look something like:
