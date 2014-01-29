@@ -1,4 +1,4 @@
-The Navier Stokes solver imports a mesh, some parameters and a number of user defined hooks from a problem module. The hook functions are called at certain strategic locations in the solver. All hooks have a default version in [NSdefault_hooks.py](https://github.com/mikaem/Oasis/blob/master/NSdefault_hooks.py). The default hooks with brief descriptions are basically:
+The Navier Stokes solver imports a mesh, some parameters and a number of solver specific or user defined hooks from the solvers and problems submodules respectively. The problem hooks are called at certain strategic locations in the solver. All problem hooks have a default version in [problems/\_\_init\_\_.py](https://github.com/mikaem/Oasis/blob/master/problems/__init__.py). The default hooks with brief descriptions are basically:
 
 ```python
 def body_force(mesh, **NS_namespace):
@@ -13,15 +13,9 @@ def create_bcs(sys_comp, **NS_namespace):
     """Return dictionary of Dirichlet boundary conditions."""
     return dict((ui, []) for ui in sys_comp)
 
-def tentative_velocity_hook(ui, use_krylov_solvers, u_sol, **NS_namespace):
+def velocity_tentative_hook(ui, use_krylov_solvers, u_sol, **NS_namespace):
     """Called just prior to solving tentative velocity."""
-    if use_krylov_solvers:
-        if ui == "u0":
-            u_sol.parameters['relative_tolerance'] = 1e-9
-            u_sol.parameters['absolute_tolerance'] = 1e-9
-        else:
-            u_sol.parameters['relative_tolerance'] = 1e-8
-            u_sol.parameters['absolute_tolerance'] = 1e-8
+    pass
 
 def pressure_hook(**NS_namespace):
     """Called prior to pressure solve."""
@@ -53,7 +47,68 @@ def theend(**NS_namespace):
     pass
 
 ```
-All hooks may be overloaded in the problem module because the problem imports from `common/default_hooks.py` and the solver imports from the problem.
+All hooks may be overloaded in the problem module because the problem imports from the `\_\_init_\_\.py` file initially.
+
+The solver also have a list of functions that may be overloaded. The default functions required by the `NSfracStep` solver is
+
+```python
+__all__ = ["assemble_first_inner_iter", "velocity_tentative_assemble",
+           "velocity_tentative_solve", "pressure_assemble", 
+           "pressure_solve", "velocity_update", "scalar_assemble", 
+           "scalar_solve", "get_solvers", "setup", 
+           "print_velocity_pressure_info"]
+
+def setup(**NS_namespace):
+    """Set up all equations to be solved."""
+    return {}
+
+def get_solvers(**NS_namespace):
+    """Return 4 linear solvers. 
+    
+    We are solving for
+       - tentative velocity
+       - pressure correction
+       - velocity update (unless lumping is switched on)
+       
+       and possibly:       
+       - scalars
+            
+    """        
+    return (None, )*4
+
+def assemble_first_inner_iter(**NS_namespace):
+    """Called first thing on a new velocity/pressure iteration."""
+    pass
+
+def velocity_tentative_solve(**NS_namespace):
+    """Linear algebra solve of tentative velocity component."""
+    pass
+
+def velocity_tentative_assemble(**NS_namespace):
+    """Assemble remaining system for tentative velocity component."""
+    pass
+    
+def pressure_assemble(**NS_namespace):
+    """Assemble rhs of pressure equation."""
+    pass
+
+def pressure_solve(**NS_namespace):
+    """Solve pressure equation."""    
+    pass
+
+def velocity_update(**NS_namespace):
+    """Update the velocity after finishing pressure velocity iterations."""
+    pass
+
+def scalar_assemble(**NS_namespace):
+    """Assemble scalar equation."""
+    pass
+
+def scalar_solve(**NS_namespace):
+    """Solve scalar equation."""
+    pass
+
+```
 
 Note the special keyword argument `**NS_namespace`. This is actually the entire namespace of the solver. The hooks are called using the following notation:
 ```python
