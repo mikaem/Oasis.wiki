@@ -1,10 +1,14 @@
-The Navier Stokes solver imports a mesh, some parameters and a number of solver specific or user defined hooks from the solvers and problems submodules respectively. The problem hooks are called at certain strategic locations in the solver. All problem hooks have a default version in [problems/\_\_init\_\_.py](https://github.com/mikaem/Oasis/blob/master/problems/__init__.py). The default hooks with brief descriptions are basically:
+The Navier Stokes fractional step solver `NSfracStep` imports a mesh, some parameters and a number of solver specific or user defined hooks from the solvers and problems submodules respectively. The problem hooks are called at certain strategic locations in the solver. All problem hooks have a default version in [problems/\_\_init\_\_.py](https://github.com/mikaem/Oasis/blob/master/problems/__init__.py). The default hooks with brief descriptions are basically:
 
 ```python
 def body_force(mesh, **NS_namespace):
-    """Specify constant body force"""
+    """Specify body force"""
     return Constant((0,)*mesh.geometry().dim())
 
+def scalar_source(scalar_components, **NS_namespace):
+    """Return a dictionary of scalar sources."""
+    return dict((ci, Constant(0)) for ci in scalar_components)
+    
 def initialize(**NS_namespace):
     """Initialize solution."""
     pass
@@ -13,20 +17,20 @@ def create_bcs(sys_comp, **NS_namespace):
     """Return dictionary of Dirichlet boundary conditions."""
     return dict((ui, []) for ui in sys_comp)
 
-def velocity_tentative_hook(ui, use_krylov_solvers, u_sol, **NS_namespace):
-    """Called just prior to solving tentative velocity."""
+def velocity_tentative_hook(**NS_namespace):
+    """Called just prior to solving for tentative velocity."""
     pass
 
 def pressure_hook(**NS_namespace):
     """Called prior to pressure solve."""
     pass
 
-def start_timestep_hook(**NS_parameters):
-    """Called at start of new timestep"""
-    pass
-
 def scalar_hook(**NS_namespace):
     """Called prior to scalar solve."""
+    pass
+
+def start_timestep_hook(**NS_parameters):
+    """Called at start of new timestep"""
     pass
 
 def temporal_hook(**NS_namespace):
@@ -34,15 +38,10 @@ def temporal_hook(**NS_namespace):
     pass
 
 def pre_solve_hook(**NS_namespace):
-    """Called just prior to entering time-loop. 
-
-    The hook must return a dictionary that is imported into the global namespace
-    of the solver.
-    
-    """
+    """Called just prior to entering time-loop. Must return a dictionary."""
     return {}
 
-def theend(**NS_namespace):
+def theend_hook(**NS_namespace):
     """Called at the very end."""
     pass
 
@@ -110,7 +109,7 @@ def scalar_solve(**NS_namespace):
 
 ```
 
-Note the special keyword argument `**NS_namespace`. This is actually the entire namespace of the solver. The hooks are called using the following notation:
+Note the special keyword argument `**NS_namespace`. This is actually the entire namespace of the `NSfracStep` solver. The hooks are called using the following notation:
 ```python
 initialize(**vars())
 
