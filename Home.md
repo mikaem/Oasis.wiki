@@ -10,14 +10,15 @@ The algorithm used is a fractional step method. The fractional step solver is lo
 
 The algorithm is basically
 
-`while not finished: \\
+```python
+    while not finished: \\
     t += dt
     nup = 0
     for i in range(max_inner_iters):
         solve tentative velocity
         solve pressure
     update velocity
-`
+```
 
 The solver implements the fractional step algorithm for any finite element discretization of the actual Navier Stokes equations. It is only required that the 
 
