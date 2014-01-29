@@ -46,7 +46,7 @@ def theend_hook(**NS_namespace):
     pass
 
 ```
-All hooks may be overloaded in the problem module because the problem imports from the `\_\_init_\_\.py` file initially.
+All hooks may be overloaded in the problem module because the problem imports from the `__init__.py` file initially.
 
 The solver also have a list of functions that may be overloaded. The default functions required by the `NSfracStep` solver is
 
