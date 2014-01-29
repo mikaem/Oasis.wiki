@@ -15,7 +15,7 @@ def mesh(Nx, Ny, **params):
     return RectangleMesh(0, 0, 2, 2, Nx, Ny)
 
 # Override some problem specific parameters
-NS_parameters.update(dict(
+NS_parameters.update(
     nu = 0.01,         # Kinematic viscosity
     T = 1,             # End time
     dt = 0.001,        # Timestep
@@ -25,9 +25,9 @@ NS_parameters.update(dict(
     save_step = 10,    # Store solution in new folder each save_step tstep
     max_iter = 1,      # Number of velocity/pressure iterations on each timestep
     use_krylov_solvers = False, 
+    compute_error = 1,
     velocity_degree = 1,
-    pressure_degree = 1,
-  )
+    pressure_degree = 1
 )
 
 class PeriodicDomain(SubDomain):
