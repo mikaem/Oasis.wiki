@@ -95,7 +95,7 @@ The module also contains a `SubDomain` named `constrained_domain` that sets up t
 
 Running the solver in IPython is accomplished as:
 ```python
-In [1]: run NavierStokes problem=TaylorGreen2D
+In [1]: run NSfracStep problem=TaylorGreen2D
 Memory use plain dolfin = 75544
 Start simulation
   Inner iterations velocity pressure:
