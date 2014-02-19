@@ -7,7 +7,9 @@ The solver implements the fractional step algorithm for any finite element discr
 * [NSfracStep](https://github.com/mikaem/Oasis/blob/master/NSfracStep.py)
 
 The algorithm is described in 
-* Simo, J.C. and Armero, F. "Unconditional Stability and Long-Term Behavior of Transient Algorithms for the Incompressible Navier-Stokes and Euler Equations", Computer Methods in Applied Mechanics and Engineering, 1994, (111), 111-154. The fractional step algorithm is basically
+* Simo, J.C. and Armero, F. "Unconditional Stability and Long-Term Behavior of Transient Algorithms for the Incompressible Navier-Stokes and Euler Equations", Computer Methods in Applied Mechanics and Engineering, 1994, (111), 111-154. 
+
+The fractional step algorithm is basically
 
 ```python
 while not finished:
