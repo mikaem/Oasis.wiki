@@ -1,8 +1,6 @@
 Welcome to the Oasis wiki!
 
-Oasis contains Open Source high-level/high-performance Navier-Stokes solvers written in the Python interface to [FEniCS](http://fenicsproject.org), which is a collection of free software with an extensive list of features for automated, efficient solution of differential equations by the finite element method.
-
-Oasis runs in parallel with MPI and has been tested to scale weakly up to 256 CPU cores. The solver is mainly intended for use with turbulent flows. In addition to solving for the velocity and pressure, the user may also add any number of passive or reactive scalars to the flow field.
+Oasis is an open source finite element Navier-Stokes solver written from scratch in Python using building blocks from [FEniCS](http://fenicsproject.org). The solver is unstructured, runs with MPI and interfaces, through FEniCS, to state-of-the-art linear algebra backends like PETSc and Trilinos. Oasis advocates a high-level, programmable Python user interface, where the user is placed in complete control of every aspect of the solver. A version of the solver, which is using piecewise linear elements for both velocity and pressure, is shown to more or less exactly reproduce the classical spectral turbulent channel simulations of Moser, Kim and Mansour at $Re_{\tau}=180$ [Phys. Fluids, vol 11(4), p. 964].  The computational speed is dominated by the iterative solvers provided by the linear algebra backend (here PETSc). That is, there is very little overhead in the high-level finite element assembly of the variational forms. Higher order accuracy is also demonstrated and new solvers may be easily added within the same framework. In addition to solving for the velocity and pressure, the user may also add any number of passive or reactive scalars to the flow field.
 
 The algorithm used is a fractional step method. The fractional step solver is located in root file
 
