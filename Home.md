@@ -21,7 +21,7 @@ while not finished:
     solve scalars
 ```
 
-Problems are solved by calling `NSfracStep` with a problem keyword. The Taylor Green problem (see [problemss/TaylorGreen2D.py](https://github.com/mikaem/Oasis/blob/master/problems/TaylorGreen2D.py)) is solved through call
+Problems are solved by calling `NSfracStep` with a problem keyword. The Taylor Green problem (see [problems/TaylorGreen2D.py](https://github.com/mikaem/Oasis/blob/master/problems/TaylorGreen2D.py)) is solved through call
 ```python
 python NSfracStep.py problem=TaylorGreen2D 
 ```
