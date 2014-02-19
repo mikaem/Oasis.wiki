@@ -10,12 +10,12 @@ The algorithm is basically
 
 ```python
     while not finished:
-    t += dt
-    nup = 0
-    for i in range(max_inner_iters):
-        solve tentative velocity
-        solve pressure
-    update velocity
+        t += dt
+        for i in range(max_inner_iters):
+            solve tentative velocity
+            solve pressure
+        update velocity
+        solve scalars
 ```
 
 The solver implements the fractional step algorithm for any finite element discretization of the actual Navier Stokes equations. It is only required that the Crank-Nicolson discretization is used in time for the viscous term (the Laplacian). There are two main approaches for convection, one implicit and one explicit. The user chooses which one to use with a parameter `solver`, that can be set from the command-line. If `solver`="IPCS_ABCN", then the convected velocity is discretized with Crank-Nicolson, whereas the convecting velocity is computed with an Adams-Bashforth projection. If `solver`="IPCS_ABE", a fully explicit Adams-Bashforth discretization is used instead. As a third option, if `solver`="IPCS", then a slow and naive solver is used instead. This solver's implementation is located in file [solvers/IPCS.py](https://github.com/mikaem/Oasis/blob/master/solvers/IPCS.py) and should be very easy to follow. The naive solver is very easy to manipulate and understand and should give exactly the same result as the implicit solver. It is intended for validation and experimentation only.
