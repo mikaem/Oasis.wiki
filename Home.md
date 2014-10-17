@@ -5,10 +5,15 @@ There are currently two solvers implemented, one for steady-state and one for tr
 * [[NSfracStep]]
 * [NSCoupled](https://github.com/mikaem/Oasis/blob/master/NSCoupled.py)
 
-Problems are solved by calling `NSfracStep` with a problem keyword. The Taylor Green problem (see [problems/TaylorGreen2D.py](https://github.com/mikaem/Oasis/blob/master/problems/TaylorGreen2D.py)) is solved through call
+Problems are solved by calling `NSfracStep` or `NSCoupled` with a problem keyword plus any other recognized parameters. The Taylor Green problem (see [problems/TaylorGreen2D.py](https://github.com/mikaem/Oasis/blob/master/problems/TaylorGreen2D.py)) is solved through the call
 ```python
 python NSfracStep.py problem=TaylorGreen2D 
 ```
+The coupled solver may be run for axisymmetric problems using cylinder coordinates. The flow in an axisymmetric nozzle is solved through the call
+```python
+python NSCoupled.py problem=Nozzle2D solver=cylindrical
+```
+
 
 A complete example for a 2D Taylor Green flow is given here: 
 * [[TaylorGreen]]
