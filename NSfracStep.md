@@ -35,5 +35,5 @@ For IPCS in rotational form the scheme is
   <img src="https://raw.github.com/wiki/mikaem/Oasis/figs/IPCS_rotational.png" alt="IPCS rotational"/>
 </p>
 
-The fractional step method can be used both non-iteratively or with iterations over the pressure velocity system. 
+The fractional step method can be used both non-iteratively or with iterations over the pressure velocity system. More information can be found in these [lecture notes](http://www.uio.no/studier/emner/matnat/math/MEK4470/h14/lecturenotes.pdf).
 
