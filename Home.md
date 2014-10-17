@@ -2,7 +2,7 @@ Oasis is an open source finite element Navier-Stokes solver written from scratch
 
 There are currently two solvers implemented, one for steady-state and one for transient flows. The transient solver uses the fractional step algorithm for any finite element discretization of the actual Navier Stokes equations. The steady-state solver is coupled using a mixed space for velocity and pressure. The code that implements the basic form of the solvers are located in root files
 
-* [NSfracStep](https://github.com/mikaem/Oasis/blob/master/NSfracStep.py)
+* [[NSfracStep]]
 * [NSCoupled](https://github.com/mikaem/Oasis/blob/master/NSCoupled.py)
 
 There are basically two different implementations possible for the fractional step method that are both second order accurate in time
