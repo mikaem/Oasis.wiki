@@ -35,8 +35,5 @@ For IPCS in rotational form the scheme is
   <img src="https://raw.github.com/wiki/mikaem/Oasis/figs/IPCS_rotational.png" alt="IPCS rotational"/>
 </p>
 
-The fractional step method can be used both non-iteratively or with iterations over the pressure velocity system. The implementation of Oasis is pythonic in nature and organized in a Python package using modules, and not classes. For the solver to run it needs to import exactly one mesh and one dictionary of parameters `NS_parameters`. The mesh and the dictionary are created in separate modules, or python files. In these modules all problem specific information, like boundary and initial conditions, has to be provided.
-
-The solver is written such that the tailored problem module may interact with the solver through several [[Hooks]] - or python methods. For example, there is one hook used to initialize the solver and one used to set boundary conditions. All possible hooks have a default version in the [problems/\_\_init\_\_.py](https://github.com/mikaem/Oasis/blob/master/problems/__init__.py) file. 
-
+The fractional step method can be used both non-iteratively or with iterations over the pressure velocity system. 
 
