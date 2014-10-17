@@ -38,6 +38,10 @@ python NSfracStep.py problem=TaylorGreen2D
 
 For IPCS Crank-Nicolson discretization is used in time for the viscous term (the Laplacian). There are two main approaches for convection, one implicit and one explicit. The user chooses which one to use with a parameter `solver`, that can be set from the command-line. If `solver`="IPCS_ABCN", then the convected velocity is discretized with Crank-Nicolson, whereas the convecting velocity is computed with an Adams-Bashforth projection. If `solver`="IPCS_ABE", a fully explicit Adams-Bashforth discretization is used instead. As a third option, if `solver`="IPCS", then a slow and naive solver is used instead. This solver's implementation is located in file [solvers/IPCS.py](https://github.com/mikaem/Oasis/blob/master/solvers/NSfracStep/IPCS.py) and should be very easy to follow. The naive solver is very easy to manipulate and understand and should give exactly the same result as the optimised version. It is intended for validation and experimentation only.
 
+<p align="center">
+  <img src="https://raw.github.com/wiki/mikaem/Oasis/figs/IPCS.png" alt="IPCS"/>
+</p>
+
 For IPCS in rotational form
 
 The fractional step method can be used both non-iteratively or with iterations over the pressure velocity system. The implementation of Oasis is pythonic in nature and organized in a Python package using modules, and not classes. For the solver to run it needs to import exactly one mesh and one dictionary of parameters `NS_parameters`. The mesh and the dictionary are created in separate modules, or python files. In these modules all problem specific information, like boundary and initial conditions, has to be provided.
