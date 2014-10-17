@@ -6,7 +6,7 @@ Taylor flow is a two-dimensional analytical solution to the Navier-Stokes equati
 
 where ![nu](https://raw.github.com/wiki/mikaem/Oasis/figs/nu.png) is the kinematic viscosity and _t_ is time.
 
-To implement the Taylor Green problem we need to initialize the solution and set up the periodic boundary conditions. The entire problem file [TaylorGreen2D.py](https://github.com/mikaem/Oasis/blob/master/problems/TaylorGreen2D.py) reads:
+To implement the Taylor Green problem we need to initialize the solution and set up the periodic boundary conditions. The entire problem file [TaylorGreen2D.py](https://github.com/mikaem/Oasis/blob/master/problems/NSfracStep/TaylorGreen2D.py) reads:
 ```python
 from Oasis import *
 
