@@ -42,6 +42,8 @@ For IPCS Crank-Nicolson discretization is used in time for the viscous term (the
   <img src="https://raw.github.com/wiki/mikaem/Oasis/figs/IPCS_ABCN.png" alt="IPCS"/>
 </p>
 
+where in the first step we solve for a tentative velocity that is corrected in the second projection step.
+
 For IPCS in rotational form the scheme is
 
 <p align="center">
