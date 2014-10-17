@@ -5,7 +5,7 @@ There are currently two solvers implemented, one for steady-state and one for tr
 * [[NSfracStep]]
 * [NSCoupled](https://github.com/mikaem/Oasis/blob/master/NSCoupled.py)
 
-Problems are solved by calling `NSfracStep` or `NSCoupled` with a problem keyword plus any other recognized parameters. The Taylor Green problem (see [problems/TaylorGreen2D.py](https://github.com/mikaem/Oasis/blob/master/problems/TaylorGreen2D.py)) is solved through the call
+Problems are solved by calling `NSfracStep` or `NSCoupled` with a problem keyword plus any other recognized parameters. For example, the Taylor Green problem (see [problems/TaylorGreen2D.py](https://github.com/mikaem/Oasis/blob/master/problems/TaylorGreen2D.py)) is solved through the call
 ```python
 python NSfracStep.py problem=TaylorGreen2D 
 ```
