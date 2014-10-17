@@ -9,11 +9,10 @@ Problems are solved by calling `NSfracStep` or `NSCoupled` with a problem keywor
 ```python
 python NSfracStep.py problem=TaylorGreen2D 
 ```
-The coupled solver may be run for axisymmetric problems using cylinder coordinates. The flow in an axisymmetric nozzle is solved through the call
+The coupled solver may be run for axisymmetric problems using cylinder coordinates. The flow through an axisymmetric nozzle may thus be solved through the call
 ```python
 python NSCoupled.py problem=Nozzle2D solver=cylindrical
 ```
-
 
 A complete example for a 2D Taylor Green flow is given here: 
 * [[TaylorGreen]]
