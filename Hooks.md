@@ -1,4 +1,4 @@
-The Navier Stokes fractional step solver `NSfracStep` imports a mesh, some parameters and a number of solver specific or user defined hooks from the solvers and problems submodules respectively. The problem hooks are called at certain strategic locations in the solver. All problem hooks have a default version in [problems/\_\_init\_\_.py](https://github.com/mikaem/Oasis/blob/master/problems/__init__.py). The default hooks with brief descriptions are basically:
+The Navier Stokes fractional step solvers `NSfracStep` or `NSCoupled` imports a mesh, some parameters and a number of solver specific or user defined hooks from the solvers and problems submodules respectively. The problem hooks are called at certain strategic locations in the solvers. All problem hooks have default versions in [problems/NsfracStep/\_\_init\_\_.py](https://github.com/mikaem/Oasis/blob/master/problems/NSfracStep/__init__.py) and [problems/NsCoupled/\_\_init\_\_.py](https://github.com/mikaem/Oasis/blob/master/problems/NSCoupled/__init__.py). The default hooks for `NSfracStep` with brief descriptions are basically:
 
 ```python
 def body_force(mesh, **NS_namespace):
