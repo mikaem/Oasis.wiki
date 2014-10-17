@@ -22,7 +22,7 @@ noslip = "std::abs(x[0]*x[1]*(1-x[0]))<1e-8"
 top    = "std::abs(x[1]-1) < 1e-8"
 bottom = "std::abs(x[1]) < 1e-8"
 ```
-This information may be used both by the transient `NSfracStep` solver and the current `NSCoupled` solver. To complete the formulation of the problem for the coupled case, this is placed in module `problems/NSCoupled/DrivenCavity.py`
+This information may be used both by the transient `NSfracStep` solver and the current `NSCoupled` solver. To complete the formulation of the problem for the coupled case, the remaining (more specific part) is placed in module `problems/NSCoupled/DrivenCavity.py`
 ```python
 from ..NSCoupled import *
 from ..DrivenCavity import *
