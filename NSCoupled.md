@@ -9,7 +9,7 @@ The solver is run using, e.g.,
 ```python
 python NSCoupled.py problem=DrivenCavity element=CR
 ``` 
-The DrivenCavity problem requires some special attention, because this problem is operated both under transient and steady state conditions. For this reason the `mesh` and `SubDomain`s are defined in a "Base" module at the highest level of the `problems` folder. The file `problems/DrivenCavity.py` thus contains
+The DrivenCavity problem requires some special attention, because this problem may be studied both under transient and steady state conditions. For this reason the `mesh` and `SubDomain`s are defined in a "Base" module at the highest level of the `problems` folder. The file `problems/DrivenCavity.py` thus contains
 ```python
 from dolfin import UnitSquareMesh
 
