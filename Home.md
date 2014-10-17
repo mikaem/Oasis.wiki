@@ -13,6 +13,9 @@ The coupled solver may be run for axisymmetric problems using cylinder coordinat
 ```python
 python NSCoupled.py problem=Nozzle2D solver=cylindrical
 ```
-
 The complete 2D Taylor Green flow is presented here as well: 
 * [[TaylorGreen]]
+
+The implementation of Oasis is pythonic in nature and organized in a Python package using modules, and not classes. For each solver to run it needs to import exactly one mesh and one dictionary of parameters `NS_parameters`. The mesh and the dictionary are created in separate modules, or python files. In these modules all problem specific information, like boundary and initial conditions, has to be provided.
+
+The solvers are written such that the tailored problem module may interact with the solver at specific locations through several [[Hooks]] - or python methods. For example, there is one hook used to initialize the solver and one used to set boundary conditions. All possible hooks have a default version in the [problems/NSfracStep/\_\_init\_\_.py](https://github.com/mikaem/Oasis/blob/master/problems/NSfracStep/__init__.py) and [problems/NSCoupled/\_\_init\_\_.py](https://github.com/mikaem/Oasis/blob/master/problems/NSCoupled/__init__.py) modules. 
