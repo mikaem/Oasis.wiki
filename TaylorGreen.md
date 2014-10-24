@@ -6,7 +6,7 @@ Taylor flow is a two-dimensional analytical solution to the Navier-Stokes equati
 
 where ![nu](https://raw.github.com/wiki/mikaem/Oasis/figs/nu.png) is the kinematic viscosity and _t_ is time.
 
-To implement the Taylor Green problem we need to initialize the solution and set up the periodic boundary conditions. The entire problem file [TaylorGreen2D.py](https://github.com/mikaem/Oasis/blob/master/problems/TaylorGreen2D.py) reads:
+To implement the Taylor Green problem we need to initialize the solution and set up the periodic boundary conditions. The entire problem file [TaylorGreen2D.py](https://github.com/mikaem/Oasis/blob/master/problems/NSfracStep/TaylorGreen2D.py) reads:
 ```python
 from Oasis import *
 
@@ -95,7 +95,7 @@ def temporal_hook(q_, t, nu, VV, dt, plot_interval, initial_fields, tstep, sys_c
             total_error[i] += error*dt     
         print "Error is ", err, " at time = ", t
 ```
-Note that this module contains one mesh and one dictionary called `NS_parameters`. These are required by the Navier Stokes solver. There are more default parameters found in the [problems/\_\_init\_\_.py](https://github.com/mikaem/Oasis/blob/master/problems/__init__.py) file. A solution that can be used for visualization will be saved every 10'th timestep (the `save_step` parameter) to a folder called `taylorgreen2D_results/Timeseries`. There is also the possibility to store intermediate solutions to a `Checkpoint` folder. Here we store two previous timesteps of the solution vector and as such the solution can be used to obtain a clean restart (since two previous timesteps are required for the convection term). The solution in the Checkpoint folder is owerwritten continuously, so only the `save_step` option should be used to create animations etc. The solution is always stored together with the `NS_parameters` dictionary to allow for clean restarts and to remember solution parameters, like timestep, viscosity etc.
+Note that this module contains one mesh and one dictionary called `NS_parameters`. These are required by the Navier Stokes solver. There are more default parameters found in the [problems/NSfracStep/\_\_init\_\_.py](https://github.com/mikaem/Oasis/blob/master/problems/NSfracStep/__init__.py) file. A solution that can be used for visualization will be saved every 10'th timestep (the `save_step` parameter) to a folder called `taylorgreen2D_results/Timeseries`. There is also the possibility to store intermediate solutions to a `Checkpoint` folder. Here we store two previous timesteps of the solution vector and as such the solution can be used to obtain a clean restart (since two previous timesteps are required for the convection term). The solution in the Checkpoint folder is owerwritten continuously, so only the `save_step` option should be used to create animations etc. The solution is always stored together with the `NS_parameters` dictionary to allow for clean restarts and to remember solution parameters, like timestep, viscosity etc.
 
 The module also contains a `SubDomain` named `constrained_domain` that sets up the two periodic directions. The remaining code is initialization and a function called `temporal_hook` that is called at the end of each timestep. Here we choose to plot the solution and print out the error by comparing to the analytical solution. 
 
