@@ -8,7 +8,7 @@ where ![nu](https://www.dropbox.com/s/rwodmd8c1gg4nop/nu.png?dl=1) is the kinema
 
 To implement the Taylor Green problem we need to initialize the solution and set up the periodic boundary conditions. The entire problem file [TaylorGreen2D.py](https://github.com/mikaem/Oasis/blob/master/problems/NSfracStep/TaylorGreen2D.py) reads:
 ```python
-from Oasis import *
+from ..NSfracStep import *
 
 # Return a mesh here. If mesh is a callable function, then you may overload its parameters.
 def mesh(Nx, Ny, **params):
