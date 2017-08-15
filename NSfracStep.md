@@ -20,7 +20,7 @@ The IPCS solver is described in
 Crank-Nicolson discretization is used in time for the viscous term (the Laplacian). There are two main approaches for convection, one implicit and one explicit. The user chooses which one to use with a parameter `solver`, that can be set from the command-line. If `solver`="IPCS_ABCN", then the convected velocity is discretized with Crank-Nicolson, whereas the convecting velocity is computed with an Adams-Bashforth projection. If `solver`="IPCS_ABE", a fully explicit Adams-Bashforth discretization is used instead. As a third option, if `solver`="IPCS", then a slow and naive solver is used instead. This solver's implementation is located in file [solvers/NSfracStep/IPCS.py](https://github.com/mikaem/Oasis/blob/master/solvers/NSfracStep/IPCS.py) and should be very easy to follow. The naive solver is very easy to manipulate and understand and should give exactly the same result as the optimized version. It is intended for validation and experimentation only. The scheme using implicit convection can be represented as
 
 <p align="center">
-  <img src="https://www.dropbox.com/s/pp92ac0r7c4bv4g/IPCS_ABCN.png?dl=1" alt="IPCS"/>
+  <img src="https://rawgit.com/mikaem/oasis/master/figs/IPCS_ABCN.png" alt="IPCS"/>
 </p>
 
 where in the first step we solve for a tentative velocity that is corrected in the second projection step.
@@ -32,8 +32,7 @@ The IPCS in rotational form uses backwards differencing for the temporal differe
 For IPCS in rotational form the scheme is
 
 <p align="center">
-  <img src="https://www.dropbox.com/s/m1j6z9n2n823lu7/IPCS_rotational.png?dl=1" alt="IPCS rotational"/>
+  <img src="https://rawgit.com/mikaem/oasis/master/figs/IPCS_rotational.png" alt="IPCS rotational"/>
 </p>
 
 The fractional step method can be used both non-iteratively or with iterations over the pressure velocity system. More information can be found in these [lecture notes](http://www.uio.no/studier/emner/matnat/math/MEK4470/h14/lecturenotes.pdf).
-
