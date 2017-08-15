@@ -1,10 +1,10 @@
 Taylor flow is a two-dimensional analytical solution to the Navier-Stokes equations. The domain is [0, 2] x [0, 2] and the solution is periodic in both x- and y-directions. An interesting feature of the Taylor Green solution is that the pressure and convective terms exactly balance leaving a viscous decay of the initial solution. The analytical velocities and pressure are given at all times as
 
 <p align="center">
-  <img src="https://www.dropbox.com/s/wypijhrrc7ip8z4/taylorsolution.png?dl=1" alt="Taylor-Green solution"/>
+  <img src="https://rawgit.com/mikaem/oasis/master/figs/taylorsolution.png" alt="Taylor-Green solution"/>
 </p>
 
-where ![nu](https://www.dropbox.com/s/rwodmd8c1gg4nop/nu.png?dl=1) is the kinematic viscosity and _t_ is time.
+where ![nu](https://rawgit.com/mikaem/oasis/master/figs/nu.png) is the kinematic viscosity and _t_ is time.
 
 To implement the Taylor Green problem we need to initialize the solution and set up the periodic boundary conditions. The entire problem file [TaylorGreen2D.py](https://github.com/mikaem/Oasis/blob/master/problems/NSfracStep/TaylorGreen2D.py) reads:
 ```python
@@ -118,8 +118,7 @@ Error is  {'p': '6.613584e-05', 'u1': '1.165671e-04', 'u0': '1.165671e-04'}  at 
 The pressure solution plotted in ParaView should look something like:
 
 <p align="center">
-  <img src="https://www.dropbox.com/s/n8zgvu7z7yuibz5/taylorimage.png?dl=1" alt="Taylor-Green pressure"/>
+  <img src="https://rawgit.com/mikaem/oasis/master/figs/taylorimage.png" alt="Taylor-Green pressure"/>
 </p>
 
 You may now experiment with higher order elements, shorter timesteps or more velocity/pressure iterations on each timestep.
-
