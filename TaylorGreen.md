@@ -101,7 +101,7 @@ The module also contains a `SubDomain` named `constrained_domain` that sets up t
 
 Running the solver in IPython is accomplished as:
 ```python
-oasis NSfracStep problem=TaylorGreen2D Nx=100 Ny=100
+>>> oasis NSfracStep problem=TaylorGreen2D Nx=100 Ny=100
 Start simulations
 Error is  {'p': '2.169978e-05', 'u1': '1.171413e-05', 'u0': '1.171413e-05'}  at time =  0.001
 Error is  {'p': '2.536549e-05', 'u1': '2.338315e-05', 'u0': '2.338315e-05'}  at time =  0.002
