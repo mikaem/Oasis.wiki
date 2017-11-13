@@ -9,7 +9,7 @@ while not finished:
     update velocity
     solve scalars
 ```
-This algorithm is implemented generically in [NSfracStep](https://github.com/mikaem/Oasis/blob/master/NSfracStep.py). More specifically there are two different implementations of this method that are both second order accurate in time
+This algorithm is implemented generically in [NSfracStep](https://github.com/mikaem/Oasis/blob/master/oasis/NSfracStep.py). More specifically there are two different implementations of this method that are both second order accurate in time
 
 * IPCS (Incremental Pressure Correction Scheme) 
 * IPCS in rotational form
@@ -17,7 +17,7 @@ This algorithm is implemented generically in [NSfracStep](https://github.com/mik
 The IPCS solver is described in 
 * Simo, J.C. and Armero, F. "Unconditional Stability and Long-Term Behavior of Transient Algorithms for the Incompressible Navier-Stokes and Euler Equations", Computer Methods in Applied Mechanics and Engineering, 1994, (111), 111-154. 
 
-Crank-Nicolson discretization is used in time for the viscous term (the Laplacian). There are two main approaches for convection, one implicit and one explicit. The user chooses which one to use with a parameter `solver`, that can be set from the command-line. If `solver`="IPCS_ABCN", then the convected velocity is discretized with Crank-Nicolson, whereas the convecting velocity is computed with an Adams-Bashforth projection. If `solver`="IPCS_ABE", a fully explicit Adams-Bashforth discretization is used instead. As a third option, if `solver`="IPCS", then a slow and naive solver is used instead. This solver's implementation is located in file [solvers/NSfracStep/IPCS.py](https://github.com/mikaem/Oasis/blob/master/solvers/NSfracStep/IPCS.py) and should be very easy to follow. The naive solver is very easy to manipulate and understand and should give exactly the same result as the optimized version. It is intended for validation and experimentation only. The scheme using implicit convection can be represented as
+Crank-Nicolson discretization is used in time for the viscous term (the Laplacian). There are two main approaches for convection, one implicit and one explicit. The user chooses which one to use with a parameter `solver`, that can be set from the command-line. If `solver`="IPCS_ABCN", then the convected velocity is discretized with Crank-Nicolson, whereas the convecting velocity is computed with an Adams-Bashforth projection. If `solver`="IPCS_ABE", a fully explicit Adams-Bashforth discretization is used instead. As a third option, if `solver`="IPCS", then a slow and naive solver is used instead. This solver's implementation is located in file [solvers/NSfracStep/IPCS.py](https://github.com/mikaem/Oasis/blob/master/oasis/solvers/NSfracStep/IPCS.py) and should be very easy to follow. The naive solver is very easy to manipulate and understand and should give exactly the same result as the optimized version. It is intended for validation and experimentation only. The scheme using implicit convection can be represented as
 
 <p align="center">
   <img src="https://rawgit.com/mikaem/oasis/master/figs/IPCS_ABCN.png" alt="IPCS"/>
