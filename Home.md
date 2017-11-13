@@ -3,19 +3,21 @@ Oasis is an open source finite element Navier-Stokes solver written from scratch
 There are currently two solvers implemented, one for steady-state and one for transient flows. The transient solver uses the fractional step algorithm for any finite element discretization of the actual Navier Stokes equations. The steady-state solver is coupled using a mixed space for velocity and pressure. The code that implements the basic form of the solvers are located in root files
 
 * [[NSfracStep]]
-* [NSCoupled](https://github.com/mikaem/Oasis/blob/master/NSCoupled.py)
+* [NSCoupled](https://github.com/mikaem/Oasis/blob/master/oasis/NSCoupled.py)
 
-Problems are solved by calling `NSfracStep` or `NSCoupled` with a problem keyword plus any other recognized parameters. For example, the Taylor Green problem (see [problems/NSfracStep/TaylorGreen2D.py](https://github.com/mikaem/Oasis/blob/master/problems/NSfracStep/TaylorGreen2D.py)) is solved through the call
+Problems are solved by either running `NSfracStep` or `NSCoupled` directly, or by using the [oasis](https://github.com/mikaem/Oasis/blob/master/oasis/oasis.py) executable. A problem keyword is required plus any other recognized parameters. For example, the Taylor Green problem (see [problems/NSfracStep/TaylorGreen2D.py](https://github.com/mikaem/Oasis/blob/master/problems/NSfracStep/TaylorGreen2D.py)) is solved through the call
 ```python
-python NSfracStep.py problem=TaylorGreen2D 
+oasis NSfracStep problem=TaylorGreen2D 
 ```
 The coupled solver may be run for axisymmetric problems using cylinder coordinates. The flow through an axisymmetric nozzle may thus be solved through the call
 ```python
-python NSCoupled.py problem=Nozzle2D solver=cylindrical
+oasis NSCoupled problem=Nozzle2D solver=cylindrical
 ```
+Predefined problems are located in the `problems` folder. Userdefined problems must be located in the same folder that one is running the executable `oasis` from. 
+
 The complete 2D Taylor Green flow is presented here as well: 
 * [[TaylorGreen]]
 
 The implementation of Oasis is pythonic in nature and organized in a Python package using modules, and not classes. For each solver to run it needs to import exactly one mesh and one dictionary of parameters `NS_parameters`. The mesh and the dictionary are created in separate modules, or python files. In these modules all problem specific information, like boundary and initial conditions, has to be provided.
 
-The solvers are written such that the tailored problem module may interact with the solver at specific locations through several [[Hooks]] - or python methods. For example, there is one hook used to initialize the solver and one used to set boundary conditions. All possible hooks have a default version in the [problems/NSfracStep/\_\_init\_\_.py](https://github.com/mikaem/Oasis/blob/master/problems/NSfracStep/__init__.py) and [problems/NSCoupled/\_\_init\_\_.py](https://github.com/mikaem/Oasis/blob/master/problems/NSCoupled/__init__.py) modules. 
+The solvers are written such that the tailored problem module may interact with the solver at specific locations through several [[Hooks]] - or python methods. For example, there is one hook used to initialize the solver and one used to set boundary conditions. All possible hooks have a default version in the [problems/NSfracStep/\_\_init\_\_.py](https://github.com/mikaem/Oasis/blob/master/oasis/problems/NSfracStep/__init__.py) and [problems/NSCoupled/\_\_init\_\_.py](https://github.com/mikaem/Oasis/blob/master/oasis/problems/NSCoupled/__init__.py) modules. 
